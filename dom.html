@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Object Model</title>
+</head>
+<body>
+    
+    <h1 id="main-heading">Original Main Heading</h1>
+    <p id="main-paragraph">This is the original paragraph text.</p>
+    
+    <h2 id="sub-heading">Another Heading</h2>
+    
+    <button id="change-text-btn">Change Text</button>
+    <button id="show-alert-btn">Show Alert</button>
+
+    <script>
+        // It's best practice to wait for the DOM to be fully loaded before running scripts.
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // --- 1. Change the values of headings and paragraphs ---
+
+            // Select the h1 element by its ID and change its text.
+            const mainHeading = document.getElementById('main-heading');
+            mainHeading.textContent = 'New Main Heading (Changed by JS)';
+
+            // Select the paragraph element by its ID and change its content.
+            // .innerHTML allows you to include HTML tags like <strong>.
+            const mainParagraph = document.getElementById('main-paragraph');
+            mainParagraph.innerHTML = 'This paragraph has been <strong>updated</strong> by JavaScript.';
+
+            // --- 2. Handle onclick events for buttons ---
+
+            // Select the 'Change Text' button and add a click event listener.
+            document.getElementById('change-text-btn').addEventListener('click', function() {
+                document.getElementById('sub-heading').textContent = 'Text changed on button click!';
+            });
+
+            // Select the 'Show Alert' button and add a click event listener.
+            document.getElementById('show-alert-btn').addEventListener('click', function() {
+                alert('Button was clicked!');
+            });
+        });
+    </script>
+</body>
+</html>
